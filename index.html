@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML 처음 배우기</title>
+  <style>
+    /* ── CSS 변수: 라이트 모드 ── */
+    :root {
+      --bg:             #f0f4f8;
+      --surface:        #ffffff;
+      --text:           #2d3748;
+      --text-muted:     #718096;
+      --primary:        #4f46e5;
+      --primary-hover:  #4338ca;
+      --primary-light:  #eef2ff;
+      --primary-text:   #4338ca;
+      --border:         #e2e8f0;
+      --section-border: #e8e4ff;
+      --code-bg:        #1e1e2e;
+      --code-text:      #cdd6f4;
+      --preview-bg:     #fafafa;
+      --preview-border: #c4b5fd;
+      --input-border:   #d1d5db;
+      --table-even:     #f8f7ff;
+      --info-bg:        #eff6ff;
+      --info-border:    #3b82f6;
+      --info-text:      #1e40af;
+      --badge-bg:       #eef2ff;
+      --badge-text:     #4338ca;
+      --shadow:         rgba(0,0,0,0.07);
+      --header-from:    #4f46e5;
+      --header-to:      #7c3aed;
+      --toggle-bg:      #d1d5db;
+      --toggle-knob:    #ffffff;
+    }
+
+    /* ── CSS 변수: 다크 모드 ── */
+    [data-theme="dark"] {
+      --bg:             #0f0f1a;
+      --surface:        #1a1a2e;
+      --text:           #e2e8f0;
+      --text-muted:     #a0aec0;
+      --primary:        #818cf8;
+      --primary-hover:  #a5b4fc;
+      --primary-light:  #1e1b4b;
+      --primary-text:   #a5b4fc;
+      --border:         #2d3748;
+      --section-border: #312e81;
+      --code-bg:        #0d0d1a;
+      --code-text:      #cdd6f4;
+      --preview-bg:     #16213e;
+      --preview-border: #4c3b8a;
+      --input-border:   #4a5568;
+      --table-even:     #1e1b4b;
+      --info-bg:        #1e3a5f;
+      --info-border:    #3b82f6;
+      --info-text:      #93c5fd;
+      --badge-bg:       #1e1b4b;
+      --badge-text:     #a5b4fc;
+      --shadow:         rgba(0,0,0,0.35);
+      --header-from:    #312e81;
+      --header-to:      #4c1d95;
+      --toggle-bg:      #4f46e5;
+      --toggle-knob:    #ffffff;
+    }
+
+    /* ── 전환 애니메이션 ── */
+    *, *::before, *::after {
+      transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* ── 전체 페이지 ── */
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.8;
+    }
+
+    /* ── 다크/라이트 토글 스위치 ── */
+    .theme-toggle {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border-radius: 99px;
+      padding: 7px 14px;
+      box-shadow: 0 2px 12px var(--shadow);
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid var(--border);
+    }
+    .theme-toggle:hover { border-color: var(--primary); }
+
+    .toggle-icon {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .toggle-track {
+      width: 40px;
+      height: 22px;
+      background: var(--toggle-bg);
+      border-radius: 99px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .toggle-knob {
+      width: 16px;
+      height: 16px;
+      background: var(--toggle-knob);
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+      transition: transform 0.25s ease;
+    }
+    [data-theme="dark"] .toggle-knob {
+      transform: translateX(18px);
+    }
+
+    .toggle-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 30px;
+    }
+
+    /* ── 컨테이너 ── */
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ── 헤더 ── */
+    header {
+      background: linear-gradient(135deg, var(--header-from), var(--header-to));
+      color: white;
+      text-align: center;
+      padding: 56px 24px 48px;
+      margin-bottom: 40px;
+    }
+    header h1 {
+      font-size: 2.4rem;
+      margin: 0 0 12px;
+      letter-spacing: -0.5px;
+    }
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.88;
+      margin: 0;
+    }
+
+    /* ── 목차 카드 ── */
+    .toc {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 36px;
+      box-shadow: 0 2px 12px var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .toc h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+    .toc ol { margin: 0; padding-left: 20px; }
+    .toc ol li { margin-bottom: 6px; }
+    .toc a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .toc a:hover { text-decoration: underline; }
+
+    /* ── 섹션 카드 ── */
+    .section {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .section h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--section-border);
+    }
+    .section h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      opacity: 0.85;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+
+    /* ── 코드 블록 ── */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 8px;
+      padding: 20px 24px;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      line-height: 1.7;
+      margin: 16px 0;
+    }
+
+    /* ── 인라인 코드 ── */
+    code {
+      background: var(--primary-light);
+      color: var(--primary-text);
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+
+    /* ── 미리보기 박스 ── */
+    .preview {
+      background: var(--preview-bg);
+      border: 1.5px dashed var(--preview-border);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin: 12px 0 20px;
+    }
+    .preview-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    /* ── 제목 데모 ── */
+    .heading-demo h1 { font-size: 2rem; margin: 4px 0; color: var(--text); }
+    .heading-demo h2 { font-size: 1.5rem; margin: 4px 0; color: var(--text); }
+    .heading-demo h3 { font-size: 1.25rem; margin: 4px 0; color: var(--text-muted); }
+    .heading-demo h4 { font-size: 1.05rem; margin: 4px 0; color: var(--text-muted); }
+    .heading-demo h5 { font-size: 0.9rem; margin: 4px 0; color: var(--text-muted); }
+    .heading-demo h6 { font-size: 0.8rem; margin: 4px 0; color: var(--text-muted); }
+
+    /* ── 표 ── */
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    th {
+      background: var(--primary);
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+    }
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: var(--table-even); }
+    th:first-child { border-radius: 8px 0 0 0; }
+    th:last-child  { border-radius: 0 8px 0 0; }
+
+    /* ── 목록 ── */
+    ul, ol { padding-left: 24px; margin: 10px 0; }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--primary); }
+
+    /* ── 링크 ── */
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-hover); }
+
+    /* ── 폼 ── */
+    .form-row { margin-bottom: 18px; }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 14px;
+      border: 1.5px solid var(--input-border);
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="password"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.15);
+    }
+    .radio-group, .checkbox-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .radio-group label, .checkbox-group label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 7px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--primary-light);
+      color: var(--primary-text);
+      margin-left: 8px;
+    }
+
+    /* ── 뱃지 ── */
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 99px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* ── 정보 박스 ── */
+    .info-box {
+      background: var(--info-bg);
+      border-left: 4px solid var(--info-border);
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.93rem;
+      color: var(--info-text);
+    }
+
+    /* ── 이미지 ── */
+    .section img {
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    /* ── 푸터 ── */
+    footer {
+      text-align: center;
+      padding: 32px;
+      background: var(--surface);
+      margin-top: 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px var(--shadow);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+    }
+    footer strong { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <!-- 다크/라이트 토글 스위치 -->
+  <div class="theme-toggle" id="themeToggle" title="다크/라이트 모드 전환">
+    <span class="toggle-icon" id="toggleIcon">☀️</span>
+    <div class="toggle-track">
+      <div class="toggle-knob"></div>
+    </div>
+    <span class="toggle-label" id="toggleLabel">라이트</span>
+  </div>
+
+  <!-- 헤더 -->
+  <header>
+    <h1>HTML 처음 배우기</h1>
+    <p>이 페이지 자체가 HTML + CSS로 만들어졌습니다. 읽으면서 직접 느껴보세요!</p>
+  </header>
+
+  <div class="container">
+
+    <!-- 목차 -->
+    <div class="toc">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#what">HTML이란?</a></li>
+        <li><a href="#structure">기본 구조</a></li>
+        <li><a href="#headings">제목 태그 h1~h6</a></li>
+        <li><a href="#paragraph">문단과 줄바꿈</a></li>
+        <li><a href="#text">텍스트 꾸미기</a></li>
+        <li><a href="#list">목록</a></li>
+        <li><a href="#link">링크</a></li>
+        <li><a href="#image">이미지</a></li>
+        <li><a href="#table">표</a></li>
+        <li><a href="#form">입력 폼</a></li>
+        <li><a href="#attribute">속성(Attribute)</a></li>
+        <li><a href="#comment">주석</a></li>
+        <li><a href="#summary">태그 정리표</a></li>
+      </ol>
+    </div>
+
+    <!-- 1. HTML이란? -->
+    <div class="section" id="what">
+      <h2>1. HTML이란 무엇인가요?</h2>
+      <p>HTML은 <b>HyperText Markup Language</b>의 줄임말입니다.</p>
+      <p>쉽게 말하면, 웹페이지의 <b>뼈대</b>를 만드는 언어입니다. HTML로 구조를 잡고, CSS로 디자인하고, JavaScript로 동작을 만듭니다.</p>
+      <p>HTML은 <b>태그(tag)</b>라는 것으로 이루어져 있습니다. 태그는 꺾쇠괄호로 감싸서 사용합니다:</p>
+      <pre>&lt;태그이름&gt; 내용 &lt;/태그이름&gt;</pre>
+      <div class="info-box">
+        이 페이지를 마우스 오른쪽 버튼으로 클릭 → <b>"페이지 소스 보기"</b> 를 누르면 이 페이지의 실제 HTML 코드를 볼 수 있습니다!
+      </div>
+    </div>
+
+    <!-- 2. 기본 구조 -->
+    <div class="section" id="structure">
+      <h2>2. HTML의 기본 구조</h2>
+      <p>모든 HTML 파일은 아래와 같은 뼈대를 가집니다:</p>
+      <pre>&lt;!DOCTYPE html&gt;         ← 이 파일이 HTML5라고 선언
+&lt;html lang="ko"&gt;        ← HTML 문서의 시작
+  &lt;head&gt;               ← 페이지 설정 (제목, 언어 등)
+    &lt;title&gt;제목&lt;/title&gt; ← 브라우저 탭에 보이는 제목
+  &lt;/head&gt;
+  &lt;body&gt;               ← 실제 화면에 보이는 내용
+    ...
+  &lt;/body&gt;
+&lt;/html&gt;                 ← HTML 문서의 끝</pre>
+      <p>태그는 항상 <b>여는 태그 <code>&lt;tag&gt;</code></b> 와 <b>닫는 태그 <code>&lt;/tag&gt;</code></b> 가 쌍을 이룹니다.</p>
+    </div>
+
+    <!-- 3. 제목 태그 -->
+    <div class="section" id="headings">
+      <h2>3. 제목 태그: h1 ~ h6</h2>
+      <p>제목을 표시할 때 사용합니다. 숫자가 클수록 글자가 작아집니다.</p>
+      <pre>&lt;h1&gt;가장 큰 제목&lt;/h1&gt;
+&lt;h2&gt;두 번째 제목&lt;/h2&gt;
+&lt;h3&gt;세 번째 제목&lt;/h3&gt;</pre>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <div class="heading-demo">
+          <h1>h1 - 가장 큰 제목</h1>
+          <h2>h2 - 두 번째 제목</h2>
+          <h3>h3 - 세 번째 제목</h3>
+          <h4>h4 - 네 번째 제목</h4>
+          <h5>h5 - 다섯 번째 제목</h5>
+          <h6>h6 - 가장 작은 제목</h6>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. 문단과 줄바꿈 -->
+    <div class="section" id="paragraph">
+      <h2>4. 문단과 줄바꿈: p, br</h2>
+      <p><code>&lt;p&gt;</code> 태그는 문단(paragraph)을 만듭니다. 위아래로 여백이 자동으로 생깁니다.</p>
+      <p><code>&lt;br&gt;</code> 태그는 줄바꿈입니다. 닫는 태그가 없습니다.</p>
+      <pre>&lt;p&gt;첫 번째 문단입니다.&lt;/p&gt;
+&lt;p&gt;두 번째 문단입니다.&lt;/p&gt;
+&lt;p&gt;줄바꿈은&lt;br&gt;이렇게 합니다.&lt;/p&gt;</pre>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <p>첫 번째 문단입니다.</p>
+        <p>두 번째 문단입니다.</p>
+        <p>줄바꿈은<br>이렇게 합니다.</p>
+      </div>
+    </div>
+
+    <!-- 5. 텍스트 꾸미기 -->
+    <div class="section" id="text">
+      <h2>5. 텍스트 꾸미기: b, i, u, strong, em</h2>
+      <pre>&lt;b&gt;굵게&lt;/b&gt;
+&lt;i&gt;기울임&lt;/i&gt;
+&lt;u&gt;밑줄&lt;/u&gt;
+&lt;strong&gt;중요한 내용&lt;/strong&gt;
+&lt;em&gt;강조&lt;/em&gt;</pre>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <p><b>b 태그: 굵게(bold)</b></p>
+        <p><i>i 태그: 기울임(italic)</i></p>
+        <p><u>u 태그: 밑줄(underline)</u></p>
+        <p><strong>strong 태그: 중요한 내용 (굵게, 의미 포함)</strong></p>
+        <p><em>em 태그: 강조 (기울임, 의미 포함)</em></p>
+        <p><b><i>조합: 굵고 기울임</i></b>, <b><u>굵고 밑줄</u></b></p>
+      </div>
+    </div>
+
+    <!-- 6. 목록 -->
+    <div class="section" id="list">
+      <h2>6. 목록: ul, ol, li</h2>
+
+      <h3>ul — 순서 없는 목록 (Unordered List)</h3>
+      <pre>&lt;ul&gt;
+  &lt;li&gt;사과&lt;/li&gt;
+  &lt;li&gt;바나나&lt;/li&gt;
+&lt;/ul&gt;</pre>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <ul>
+          <li>사과</li>
+          <li>바나나</li>
+          <li>딸기</li>
+        </ul>
+      </div>
+
+      <h3>ol — 순서 있는 목록 (Ordered List)</h3>
+      <pre>&lt;ol&gt;
+  &lt;li&gt;HTML 배우기&lt;/li&gt;
+  &lt;li&gt;CSS 배우기&lt;/li&gt;
+&lt;/ol&gt;</pre>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <ol>
+          <li>HTML 배우기</li>
+          <li>CSS 배우기</li>
+          <li>JavaScript 배우기</li>
+        </ol>
+      </div>
+
+      <h3>목록 안에 목록 (중첩)</h3>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <ul>
+          <li>과일
+            <ul>
+              <li>사과</li>
+              <li>배</li>
+            </ul>
+          </li>
+          <li>채소
+            <ul>
+              <li>당근</li>
+              <li>시금치</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 7. 링크 -->
+    <div class="section" id="link">
+      <h2>7. 링크: a (anchor)</h2>
+      <p><code>&lt;a&gt;</code> 태그로 다른 페이지나 사이트로 이동하는 링크를 만듭니다. <code>href</code> 속성에 주소를 넣습니다.</p>
+      <pre>&lt;a href="https://www.google.com"&gt;구글로 이동&lt;/a&gt;
+
+&lt;!-- target="_blank" 를 추가하면 새 탭에서 열립니다 --&gt;
+&lt;a href="https://www.naver.com" target="_blank"&gt;네이버 새 탭에서 열기&lt;/a&gt;</pre>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <p><a href="https://www.google.com">구글로 이동</a></p>
+        <p><a href="https://www.naver.com" target="_blank">네이버 새 탭에서 열기</a></p>
+      </div>
+    </div>
+
+    <!-- 8. 이미지 -->
+    <div class="section" id="image">
+      <h2>8. 이미지: img <span class="badge">닫는 태그 없음</span></h2>
+      <p><code>src</code> 속성에 이미지 주소, <code>alt</code> 속성에 이미지 설명을 넣습니다.</p>
+      <pre>&lt;img src="이미지주소" alt="이미지 설명" width="300"&gt;</pre>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <img src="https://picsum.photos/400/180?grayscale" alt="예시 이미지" width="400">
+        <p style="margin:10px 0 0; font-size:0.88rem; color:var(--text-muted);">alt 텍스트는 이미지가 안 보일 때 대신 표시되고, 화면 낭독기에서도 사용됩니다.</p>
+      </div>
+    </div>
+
+    <!-- 9. 표 -->
+    <div class="section" id="table">
+      <h2>9. 표: table, tr, th, td</h2>
+      <ul>
+        <li><b>table</b>: 표 전체</li>
+        <li><b>tr</b>: 행(가로줄)</li>
+        <li><b>th</b>: 제목 칸 (굵게 표시됨)</li>
+        <li><b>td</b>: 일반 데이터 칸</li>
+      </ul>
+      <pre>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;이름&lt;/th&gt;  &lt;th&gt;나이&lt;/th&gt;  &lt;th&gt;직업&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;김철수&lt;/td&gt;  &lt;td&gt;25&lt;/td&gt;  &lt;td&gt;학생&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre>
+      <div class="preview">
+        <div class="preview-label">결과</div>
+        <table>
+          <tr>
+            <th>이름</th>
+            <th>나이</th>
+            <th>직업</th>
+          </tr>
+          <tr>
+            <td>김철수</td>
+            <td>25</td>
+            <td>학생</td>
+          </tr>
+          <tr>
+            <td>이영희</td>
+            <td>30</td>
+            <td>개발자</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- 10. 입력 폼 -->
+    <div class="section" id="form">
+      <h2>10. 입력 폼: form, input, button</h2>
+      <p>사용자로부터 정보를 입력받을 때 사용합니다. 아래 폼을 직접 입력해 보세요!</p>
+      <form onsubmit="return false;">
+        <div class="form-row">
+          <label for="name">이름</label>
+          <input type="text" id="name" placeholder="이름을 입력하세요">
+        </div>
+        <div class="form-row">
+          <label for="email">이메일</label>
+          <input type="email" id="email" placeholder="이메일을 입력하세요">
+        </div>
+        <div class="form-row">
+          <label for="pw">비밀번호</label>
+          <input type="password" id="pw" placeholder="비밀번호">
+        </div>
+        <div class="form-row">
+          <label>성별</label>
+          <div class="radio-group">
+            <label><input type="radio" name="gender" value="male"> 남성</label>
+            <label><input type="radio" name="gender" value="female"> 여성</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>관심사</label>
+          <div class="checkbox-group">
+            <label><input type="checkbox"> 웹개발</label>
+            <label><input type="checkbox"> 디자인</label>
+            <label><input type="checkbox"> 마케팅</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="bio">자기소개</label>
+          <textarea id="bio" rows="4" placeholder="자유롭게 입력하세요"></textarea>
+        </div>
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary">제출하기</button>
+          <button type="reset" class="btn btn-secondary">초기화</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 11. 속성 -->
+    <div class="section" id="attribute">
+      <h2>11. 속성(Attribute)이란?</h2>
+      <p>태그 안에 추가 정보를 넣는 것을 <b>속성</b>이라고 합니다.</p>
+      <pre>&lt;태그 속성이름="속성값"&gt;내용&lt;/태그&gt;</pre>
+      <p>지금까지 본 속성들:</p>
+      <ul>
+        <li><code>href</code> — a 태그에서 이동할 주소</li>
+        <li><code>src</code> — img 태그에서 이미지 주소</li>
+        <li><code>alt</code> — img 태그에서 이미지 설명</li>
+        <li><code>width</code> — 이미지 너비</li>
+        <li><code>target</code> — a 태그에서 열기 방식</li>
+        <li><code>type</code> — input 태그에서 입력 유형</li>
+        <li><code>placeholder</code> — input 태그에서 힌트 문구</li>
+      </ul>
+    </div>
+
+    <!-- 12. 주석 -->
+    <div class="section" id="comment">
+      <h2>12. 주석</h2>
+      <p>주석은 화면에 보이지 않는 메모입니다. 코드 설명을 적을 때 사용합니다.</p>
+      <pre>&lt;!-- 이것은 주석입니다. 브라우저가 무시합니다. --&gt;</pre>
+      <!-- 이 줄은 주석이라 화면에 안 보입니다! -->
+      <div class="info-box">
+        위 코드 예시에 주석이 하나 더 숨어 있지만, 화면에는 보이지 않습니다. "페이지 소스 보기"로 직접 찾아보세요!
+      </div>
+    </div>
+
+    <!-- 13. 태그 정리표 -->
+    <div class="section" id="summary">
+      <h2>정리: 자주 쓰는 태그 한눈에 보기</h2>
+      <table>
+        <tr>
+          <th>태그</th>
+          <th>역할</th>
+          <th>닫는 태그</th>
+        </tr>
+        <tr><td><code>&lt;h1&gt; ~ &lt;h6&gt;</code></td><td>제목</td><td>있음</td></tr>
+        <tr><td><code>&lt;p&gt;</code></td><td>문단</td><td>있음</td></tr>
+        <tr><td><code>&lt;br&gt;</code></td><td>줄바꿈</td><td>없음</td></tr>
+        <tr><td><code>&lt;b&gt;, &lt;strong&gt;</code></td><td>굵게</td><td>있음</td></tr>
+        <tr><td><code>&lt;i&gt;, &lt;em&gt;</code></td><td>기울임</td><td>있음</td></tr>
+        <tr><td><code>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</code></td><td>목록</td><td>있음</td></tr>
+        <tr><td><code>&lt;a&gt;</code></td><td>링크</td><td>있음</td></tr>
+        <tr><td><code>&lt;img&gt;</code></td><td>이미지</td><td>없음</td></tr>
+        <tr><td><code>&lt;table&gt;, &lt;tr&gt;, &lt;td&gt;</code></td><td>표</td><td>있음</td></tr>
+        <tr><td><code>&lt;form&gt;, &lt;input&gt;</code></td><td>입력 폼</td><td>input 없음</td></tr>
+        <tr><td><code>&lt;!-- --&gt;</code></td><td>주석</td><td>없음</td></tr>
+      </table>
+    </div>
+
+    <!-- 푸터 -->
+    <footer>
+      <p><strong>축하합니다!</strong> 이 페이지를 다 읽으셨다면 HTML의 기본은 이해하신 겁니다.</p>
+      <p>다음 단계는 <strong>CSS</strong>로 이 뼈대에 색과 디자인을 입히는 것입니다!</p>
+    </footer>
+
+  </div>
+
+  <script>
+    const html    = document.documentElement;
+    const toggle  = document.getElementById('themeToggle');
+    const icon    = document.getElementById('toggleIcon');
+    const label   = document.getElementById('toggleLabel');
+
+    function applyTheme(theme) {
+      html.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        icon.textContent  = '🌙';
+        label.textContent = '다크';
+      } else {
+        icon.textContent  = '☀️';
+        label.textContent = '라이트';
+      }
+      localStorage.setItem('theme', theme);
+    }
+
+    // 저장된 설정 또는 시스템 설정 불러오기
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(saved ?? (prefersDark ? 'dark' : 'light'));
+
+    toggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+
+</body>
+</html>
